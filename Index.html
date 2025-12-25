@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基本聯絡資訊收集表</title>
+    <style>
+        /* 簡潔樣式優化，適配電腦與手機，視覺乾淨易操作 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        .form-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1.8rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        input:focus {
+            border-color: #2196F3;
+            box-shadow: 0 0 0 2px rgba(33,150,243,0.1);
+        }
+        input:required:invalid {
+            border-color: #ff6b6b;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #2196F3;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: background-color 0.2s ease;
+        }
+        .submit-btn:hover {
+            background-color: #1976D2;
+        }
+        .success-tip {
+            text-align: center;
+            color: #2ecc71;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2 class="form-title">基本聯絡資訊收集</h2>
+        <!-- 表單提交依賴Formspree免費服務，無需後端代碼，確保郵件正常接收 -->
+        <form action="https://formspree.io/f/xqknayao" method="POST" id="contactForm" class="contact-form">
+            <input type="hidden" name="_to" value="nhpdavid@gmail.com">
+            <input type="hidden" name="_subject" value="新的聯絡資訊提交通知">
+            
+            <div class="form-group">
+                <label for="name">姓名 <span style="color:#ff6b6b;">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="請輸入你的姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">聯絡電話 <span style="color:#ff6b6b;">*</span></label>
+                <input type="tel" id="phone" name="phone" required placeholder="請輸入可聯繫的電話號碼">
+            </div>
+
+            <div class="form-group">
+                <label for="email">電子郵箱 <span style="color:#ff6b6b;">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="請輸入你的電子郵箱">
+            </div>
+
+            <button type="submit" class="submit-btn">提交資訊</button>
+            <p class="success-tip" id="successTip">提交成功！我們已收到你的資訊</p>
+        </form>
+    </div>
+
+    <script>
+        // 提交成功提示效果，優化使用體驗
+        const form = document.getElementById('contactForm');
+        const successTip = document.getElementById('successTip');
+
+        form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', (e) => {
+                setTimeout(() => {
+                    successTip.style.display = 'block';
+                    form.reset();
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
